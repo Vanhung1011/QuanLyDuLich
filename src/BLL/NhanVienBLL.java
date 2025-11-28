@@ -9,7 +9,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 
 public class NhanVienBLL {
-    // Giữ nguyên static để phù hợp với cách bạn đang gọi show()/cbb_show()
+    
     private static NhanVienDAL dal = new NhanVienDAL(); 
     
     // --- 1. HÀM HIỂN THỊ DỮ LIỆU BẢNG (User's original show()) ---
@@ -35,14 +35,14 @@ public class NhanVienBLL {
         return new DefaultTableModel(data, cols);
     }
 
-    // --- 2. HÀM HIỂN THỊ CHO COMBOBOX (Fix lỗi Raw Type) ---
-    public static DefaultComboBoxModel<String> cbb_show() { // Dùng Generics <String> để fix warning
+    // --- 2. HÀM HIỂN THỊ CHO COMBOBOX 
+    public static DefaultComboBoxModel<String> cbb_show() { 
         ArrayList<NhanVien> list = dal.getAll();
         Vector<String> items = new Vector<>();
         for (NhanVien nv : list) {
             items.add(nv.getMaNV());
         }
-        return new DefaultComboBoxModel<>(items); // Thêm <> để fix Raw Type
+        return new DefaultComboBoxModel<>(items);
     }
 
     // --- 3. HÀM LẤY TOÀN BỘ DANH SÁCH (Dùng cho các BLL/Hàm khác) ---
@@ -50,10 +50,10 @@ public class NhanVienBLL {
         return dal.getAll();
     }
     
-    // --- 4. HÀM CRUD (Bổ sung đầy đủ cho AdminUI) ---
+    // --- 4. HÀM CRUD () ---
 
     public static boolean insert(NhanVien nv) {
-        // BLL validation logic (ví dụ: kiểm tra trùng mã) có thể được thêm vào đây
+        // BLL validation logic () có thể được thêm vào đây
         return dal.insert(nv);
     }
 

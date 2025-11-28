@@ -6,8 +6,7 @@ import java.sql.SQLException;
 
 public class DBUtils {
 
-    // --- Cấu hình CSDL của bạn ---
-    // Sửa lại 3 thông tin này cho khớp với MySQL của bạn
+ 
     private static final String DB_URL = "jdbc:mysql://localhost:3306/dulich_db";
     private static final String USER = "root";
     private static final String PASS = "123456"; 

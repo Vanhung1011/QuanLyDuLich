@@ -5,7 +5,7 @@ import java.sql.*;
 import java.util.ArrayList;
 
 public class TourDaDatDAL {
-    // Lấy danh sách tour đã đặt theo User (Có kèm tên tour)
+ 
     public ArrayList<TourDaDat> getByUser(String user) {
         ArrayList<TourDaDat> list = new ArrayList<>();
         // Join bảng Tour để lấy TenTour hiển thị

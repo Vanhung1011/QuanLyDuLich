@@ -9,14 +9,14 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 
 public class XeBLL {
-    // Giữ static để phù hợp với các hàm show() đang là static
+
     private static XeDAL dal = new XeDAL();
 
     // =======================================================
-    // 1. PRESENTATION METHODS (Conversion for GUI)
+    // 1. PRESENTATION METHODS 
     // =======================================================
     
-    // Hàm hiển thị bảng Xe (Giữ nguyên logic của bạn)
+    // Hàm hiển thị bảng Xe 
     public static TableModel show() {
         ArrayList<Xe> list = dal.getAll();
         String[] columnNames = {"Mã xe", "Biển số", "Loại xe"};
@@ -34,28 +34,28 @@ public class XeBLL {
         return new DefaultTableModel(data, cols);
     }
 
-    // Hàm hiển thị cho ComboBox (Fix Raw Type warning)
-    public static DefaultComboBoxModel<String> cbb_show() { // Đã thêm Generics <String>
+    // Hàm hiển thị cho ComboBox 
+    public static DefaultComboBoxModel<String> cbb_show() { 
         ArrayList<Xe> list = dal.getAll();
         Vector<String> items = new Vector<>();
         for (Xe x : list) {
             items.add(x.getMaXe());
         }
-        return new DefaultComboBoxModel<>(items); // Fixed raw type warning
+        return new DefaultComboBoxModel<>(items); 
     }
 
     // =======================================================
     // 2. CORE LOGIC METHODS (CRUD & Getter)
     // =======================================================
     
-    // Lấy toàn bộ danh sách (Dùng cho các BLL/Hàm khác)
+    // Lấy toàn bộ danh sách 
     public static ArrayList<Xe> getAll() {
         return dal.getAll();
     }
     
     // Thêm xe (Create)
     public static boolean insert(Xe x) {
-        // BLL validation logic (ví dụ: kiểm tra trùng biển số)
+        // BLL validation logic 
         return dal.insert(x);
     }
 

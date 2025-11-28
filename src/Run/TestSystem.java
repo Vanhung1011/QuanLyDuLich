@@ -14,7 +14,7 @@ public class TestSystem {
             e.printStackTrace();
         }
 
-        // 2. Khởi chạy màn hình Đăng Nhập
+        //  Khởi chạy màn hình Đăng Nhập
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {

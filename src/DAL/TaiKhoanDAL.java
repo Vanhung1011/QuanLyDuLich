@@ -5,7 +5,7 @@ import java.sql.*;
 import java.util.ArrayList;
 
 public class TaiKhoanDAL {
-    // Kiểm tra đăng nhập (Quan trọng nhất)
+    // Kiểm tra đăng nhập 
     public TaiKhoan checkLogin(String user, String pass) {
         try (Connection con = DBUtils.getConnection(); 
              PreparedStatement ps = con.prepareStatement("SELECT * FROM TaiKhoan WHERE MaTK=? AND MatKhau=?")) {

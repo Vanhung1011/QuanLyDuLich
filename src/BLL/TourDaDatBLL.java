@@ -12,33 +12,32 @@ public class TourDaDatBLL {
     private static TourDaDatDAL dal = new TourDaDatDAL();
 
     // =======================================================
-    // 1. HÀM HIỂN THỊ (GUI GỌI ĐỂ ĐỔ BẢNG)
+    // 1. HÀM HIỂN THỊ
     // =======================================================
 
     public static TableModel show(String maTK) {
         // Lấy danh sách tour đã đặt của user từ DAL
         ArrayList<TourDaDat> list = dal.getByUser(maTK);
         
-        // Cấu hình tên cột cho bảng
-        // Cột "ID Đơn" phải ở vị trí 0 để nút Xóa lấy được ID chính xác
+ 
         String[] columnNames = {"ID Đơn", "Mã tour", "Tên tour", "Ngày đặt", "Tên khách"};
         
-        // Fix lỗi vàng: Định nghĩa rõ kiểu dữ liệu
+        
         Vector<String> cols = new Vector<>();
         for(String s : columnNames) cols.add(s);
 
         Vector<Vector<Object>> data = new Vector<>();
         for (TourDaDat t : list) {
             Vector<Object> row = new Vector<>();
-            row.add(t.getID());          // Cột 0: ID (Quan trọng nhất)
-            row.add(t.getMaTour());      // Cột 1: Mã Tour
-            row.add(t.getTenTour());     // Cột 2: Tên Tour (DAL đã join bảng để lấy)
-            row.add(t.getNgayDat());     // Cột 3: Ngày đặt
-            row.add(t.getTenDK());       // Cột 4: Tên người đăng ký
+            row.add(t.getID());          
+            row.add(t.getMaTour());      
+            row.add(t.getTenTour());     
+            row.add(t.getNgayDat());     
+            row.add(t.getTenDK());       
             data.add(row);
         }
         
-        // Trả về Model bảng (Không cho phép sửa trực tiếp)
+        
         return new DefaultTableModel(data, cols) {
              /**
 			 * 
@@ -56,7 +55,7 @@ public class TourDaDatBLL {
     // 2. HÀM NGHIỆP VỤ (CRUD)
     // =======================================================
 
-    // Đặt Tour (Thêm mới)
+    // Đặt Tour 
     public static boolean insert(TourDaDat t) {
         return dal.insert(t);
     }
@@ -65,8 +64,8 @@ public class TourDaDatBLL {
     public static boolean delete(int id) {
         return dal.delete(id);
     }
-    
-    // Lấy danh sách gốc (nếu cần xử lý logic khác)
+   
+    // Lấy danh sách gốc 
     public static ArrayList<TourDaDat> getByUser(String maTK) {
         return dal.getByUser(maTK);
     }

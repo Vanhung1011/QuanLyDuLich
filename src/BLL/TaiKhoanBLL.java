@@ -14,7 +14,7 @@ public class TaiKhoanBLL {
     private static TaiKhoanDAL dal = new TaiKhoanDAL();
 
     // =======================================================
-    // 1. CÁC HÀM HIỂN THỊ GIAO DIỆN (GUI gọi để đổ dữ liệu)
+    // 1. CÁC HÀM HIỂN THỊ GIAO DIỆN ()
     // =======================================================
 
     // Hiển thị bảng Admin
@@ -70,7 +70,7 @@ public class TaiKhoanBLL {
     }
 
     // =======================================================
-    // 2. CÁC HÀM XỬ LÝ NGHIỆP VỤ (GUI gọi khi bấm nút)
+    // 2. CÁC HÀM XỬ LÝ NGHIỆP VỤ ()
     // =======================================================
 
     // Kiểm tra đăng nhập
@@ -81,21 +81,20 @@ public class TaiKhoanBLL {
     
     // Thêm tài khoản mới
     public static boolean insert(TaiKhoan tk) {
-        // Có thể thêm logic kiểm tra: Mật khẩu phải dài hơn 3 ký tự...
+       
         if (tk.getMatKhau().length() < 1) return false; 
         return dal.insert(tk);
     }
 
     // Xóa tài khoản
     public static boolean delete(String maTK) {
-        // Có thể thêm logic kiểm tra: Không cho xóa admin chính...
+        
         if(maTK.equals("admin")) return false;
         return dal.delete(maTK);
     }
 
     // Cập nhật tài khoản (Sửa mật khẩu) 
     public static boolean update(TaiKhoan tk) {
-        // Gọi xuống DAL để thực hiện lệnh UPDATE SQL
         return dal.update(tk);
     }
 }

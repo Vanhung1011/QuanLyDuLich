@@ -15,8 +15,7 @@ public class VeBLL {
     public static TableModel show(){
         ArrayList<Ve> list = dal.getAll();
         
-        // Tên cột hiển thị trên bảng
-        // Thứ tự này QUAN TRỌNG để khớp với việc lấy dữ liệu ở AdminUI
+  
         String[] columnNames = {"Mã vé", "Tên khách", "Mã tour", "Nhân viên", "Thời gian", "Giá vé", "Tài khoản đặt"};
         
         Vector<String> cols = new Vector<>();
@@ -25,13 +24,13 @@ public class VeBLL {
         Vector<Vector<Object>> data = new Vector<>();
         for(Ve v : list){
             Vector<Object> row = new Vector<>();
-            row.add(v.getMaVe());       // Cột 0
-            row.add(v.getMaTK());   // Cột 1
-            row.add(v.getMaTour());     // Cột 2
-            row.add(v.getMaNV());       // Cột 3
-            row.add(v.getThoiGian());   // Cột 4
-            row.add(v.getGiaVe());      // Cột 5 (Double)
-            row.add(v.getMaTK());       // Cột 6
+            row.add(v.getMaVe());       
+            row.add(v.getMaTK());   
+            row.add(v.getMaTour());     
+            row.add(v.getMaNV());       
+            row.add(v.getThoiGian());   
+            row.add(v.getGiaVe());      
+            row.add(v.getMaTK());      
             data.add(row);
         }
         
@@ -53,7 +52,7 @@ public class VeBLL {
         return dal.getAll().size();
     }
 
-    // 3. Logic tính Tổng Doanh Thu (Dùng cho Tab Thống kê)
+    // 3. Logic tính Tổng Doanh Thu 
     public static double TongDoanhThu() {
         double tong = 0;
         ArrayList<Ve> list = dal.getAll();
@@ -63,11 +62,11 @@ public class VeBLL {
         return tong;
     }
     
-    // 4. Các hàm nghiệp vụ Thêm/Sửa/Xóa (GUI sẽ gọi hàm này thay vì gọi trực tiếp DAL)
+    // 4. Các hàm nghiệp vụ Thêm/Sửa/Xóa 
     public static boolean insert(Ve v) {
-        // Logic kiểm tra dữ liệu trước khi thêm
+       
         if (v.getGiaVe() < 0) {
-            return false; // Giá vé không được âm
+            return false; 
         }
         return dal.insert(v);
     }

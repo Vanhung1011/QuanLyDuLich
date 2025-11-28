@@ -9,7 +9,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 
 public class TourBLL {
-    // Giữ static để phù hợp với các hàm show() đang là static
+    
     private static TourDAL dal = new TourDAL();
 
     // --- 1. HÀM HIỂN THỊ DỮ LIỆU BẢNG ---
@@ -33,40 +33,40 @@ public class TourBLL {
         return new DefaultTableModel(data, cols);
     }
 
-    // --- 2. HÀM HIỂN THỊ CHO COMBOBOX (Fix Raw Type) ---
-    public static DefaultComboBoxModel<String> cbb_show() { // Dùng Generics <String>
+    // --- 2. HÀM HIỂN THỊ CHO COMBOBOX 
+    public static DefaultComboBoxModel<String> cbb_show() { 
         ArrayList<Tour> list = dal.getAll();
         Vector<String> items = new Vector<>();
         for (Tour t : list) {
             items.add(t.getMaTour());
         }
-        return new DefaultComboBoxModel<>(items); // Thêm <> để fix Raw Type
+        return new DefaultComboBoxModel<>(items); 
     }
 
-    // --- 3. HÀM LẤY TOÀN BỘ DANH SÁCH (Dùng cho các BLL/Hàm khác) ---
+    // --- 3. HÀM LẤY TOÀN BỘ DANH SÁCH  ---
     public static ArrayList<Tour> getAll() {
         return dal.getAll();
     }
     
-    // --- 4. HÀM LẤY TOUR THEO ID (Dùng cho DatTourUI) ---
+    // --- 4. HÀM LẤY TOUR THEO ID  ---
     public static Tour getById(String maTour) {
         return dal.getById(maTour);
     }
     
-    // --- 5. HÀM CRUD (Bổ sung đầy đủ cho AdminUI) ---
+    // --- 5. HÀM CRUD  ---
 
     public static boolean insert(Tour t) {
-        // BLL validation logic (ví dụ: kiểm tra trùng mã) có thể được thêm vào đây
+        
         return dal.insert(t);
     }
 
     public static boolean update(Tour t) {
-        // BLL validation logic
+
         return dal.update(t);
     }
 
     public static boolean delete(String maTour) {
-        // BLL logic: kiểm tra ràng buộc (có vé đặt không)
+        
         return dal.delete(maTour);
     }
 }
